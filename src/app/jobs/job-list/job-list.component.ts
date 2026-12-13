@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule} from '@angular/common';
 import { JobService } from '../job.service';
-import { Job } from '../job.model';
+import { Job, SALARY_TYPE_LABELS } from '../job.model';
 import { Router } from '@angular/router';
 
 @Component({
@@ -14,6 +14,7 @@ import { Router } from '@angular/router';
 export class JobListComponent implements OnInit {
 
   jobs: Job[] = [];
+  salaryLabels = SALARY_TYPE_LABELS;
 
   constructor(private jobService: JobService, private router: Router) {}
 

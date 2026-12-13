@@ -5,24 +5,31 @@
       <div class="col-12 col-md-6 col-lg-4 rounded" *ngFor="let job of jobs">
         <div class="card h-100 shadow-sm px-3 pt-3">
             <h3 class="fw-bold mb-2">{{ job.title }}</h3>
-            <p class="mb-2 fs-5 fw-bold">{{ job.company }}</p>
+            <p class="mb-2 fs-5 fw-bold">{{ job.companyName }}</p>
 
             <p class="text-muted small mb-3 fs-5">
               <i class="bi bi-geo-alt-fill me-1"></i>{{ job.location }}
             </p>
 
             <div class="mb-3">
-              <span class="badge bg-secondary fs-5">
-                {{ job.jobtyp?.[0] || 'Contrat' }}
+              <span class="badge bg-secondary fs-5 me-2">
+                {{ job.contractTypes?.[0] || 'Contrat' }}
+              </span>
+              <span *ngIf="job.category" class="badge bg-light text-dark fs-5">
+                {{ job.category }}
               </span>
             </div>
+            <p *ngIf="job.salaryAmount" class="mb-3 fs-5">
+              {{ job.salaryAmount | number }} {{ job.currency }}
+              {{ job.salaryType ? salaryLabels[job.salaryType] : '' }}
+            </p>
             <div class="mb-3" (click)="goToJobDetail(job)">
               <a class="btn btn-primary fs-5">
                 Voir l’offre
               </a>
             </div>
             <p class="text-muted small mt-auto fs-5">
-              {{ job.veroeffentlicht }}
+              {{ job.createdAt | date:'dd/MM/yyyy' }}
             </p>
         </div>
       </div>
