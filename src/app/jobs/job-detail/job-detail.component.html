@@ -1,22 +1,35 @@
 <div class="container py-5" *ngIf="job">
   <h1 class="fw-bold mb-3">{{ job.title }}</h1>
-  <p class="fs-5 mb-1"><strong>Entreprise :</strong> {{ job.company }}</p>
+  <p class="fs-5 mb-1" *ngIf="job.companyName"><strong>Entreprise :</strong> {{ job.companyName }}</p>
+  <p class="fs-5 mb-1"><strong>Catégorie :</strong> {{ job.category || 'Non précisée' }}</p>
   <p class="fs-5 mb-1"><strong>Localisation :</strong> {{ job.location }}</p>
-  <p class="fs-5 mb-1"><strong>Salaire :</strong> {{ job.salary || 'Non précisé' }}</p>
+  <p class="fs-5 mb-1">
+    <strong>Salaire :</strong>
+    <ng-container *ngIf="job.salaryAmount; else noSalary">
+      {{ job.salaryAmount | number }} {{ job.currency }}
+      {{ job.salaryType ? salaryLabels[job.salaryType] : '' }}
+    </ng-container>
+    <ng-template #noSalary>Non précisé</ng-template>
+  </p>
+  <p class="fs-5 mb-1" *ngIf="job.positionsCount">
+    <strong>Jobists recherchés :</strong> {{ job.positionsCount }}
+  </p>
 
   <p class="mt-4"><strong>Description :</strong></p>
   <p>{{ job.description }}</p>
 
   <div class="mt-4">
     <strong>Type de contrat :</strong>
-    <span *ngFor="let t of job.jobtyp" class="badge bg-secondary me-2">{{ t }}</span>
+    <span *ngFor="let t of job.contractTypes" class="badge bg-secondary me-2">{{ t }}</span>
   </div>
 
   <div class="mt-2">
     <strong>Horaires :</strong>
-    <span *ngFor="let t of job.Arbeitszeit" class="badge bg-info me-2">{{ t }}</span>
+    <span *ngFor="let t of job.workSchedules" class="badge bg-info me-2">{{ t }}</span>
   </div>
 
-  <p class="text-muted mt-5">Publié le : {{ job.veroeffentlicht }}</p>
+  <p class="text-muted mt-5">
+    Publié le : {{ job.createdAt | date:'dd/MM/yyyy' }}
+    <ng-container *ngIf="job.client"> par {{ job.client.firstName }} {{ job.client.lastName }}</ng-container>
+  </p>
 </div>
-
